@@ -1365,13 +1365,26 @@ button {
   max-width: 40em;
 }
 
+.certificate-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 36px;
+  align-items: stretch;
+}
+
 .certificate-figure {
-  margin: 36px 0 0;
-  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
 }
 
 .certificate-frame {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(380px, 34vw, 460px);
   padding: 10px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -1389,8 +1402,24 @@ button {
 .certificate-frame img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
   border-radius: calc(var(--radius) - 8px);
+}
+
+@media (max-width: 720px) {
+  .certificate-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .certificate-frame {
+    height: auto;
+  }
+
+  .certificate-frame img {
+    height: auto;
+  }
 }
 
 .certificate-caption {
@@ -1420,8 +1449,8 @@ button {
 }
 
 .cert-lightbox {
-  width: min(calc(100vw - 32px), 1280px);
-  max-width: none;
+  width: fit-content;
+  max-width: min(calc(100vw - 32px), 1280px);
   max-height: calc(100vh - 32px);
   margin: auto;
   padding: 10px;
@@ -1438,9 +1467,10 @@ button {
 
 .cert-lightbox img {
   display: block;
-  width: 100%;
+  width: auto;
   height: auto;
-  max-height: calc(100vh - 56px);
+  max-width: 100%;
+  max-height: calc(100vh - 64px);
   object-fit: contain;
   border-radius: calc(var(--radius) - 8px);
 }

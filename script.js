@@ -142,7 +142,10 @@
     'honor.certNo': 'Certificate no.',
     'honor.issued': 'Issued',
     'honor.issuedDate': 'May 16, 2025',
-    'honor.lightboxAria': 'Certificate of Appreciation',
+    'honor.teaching.alt': 'Certificate of Teaching for Mohammadreza Azadmanjiri — instructor of the Python programming course (16 sessions), The First Neyshabur Annual Event on Applied Artificial Intelligence, University of Neyshabur, Fall 2024',
+    'honor.teaching.captionTitle': 'Certificate of Teaching — Python programming course',
+    'honor.teaching.event': 'The First Neyshabur Annual Event on Applied Artificial Intelligence',
+    'honor.teaching.date': 'Fall 2024',
     'honor.close': 'Close',
 
     'tool.index': '06 <span aria-hidden="true">—</span> Toolbox',
@@ -417,12 +420,24 @@
   }
 
   /* ---------- Certificate lightbox ---------- */
-  var certTrigger = doc.querySelector('[data-cert-open]');
+  var certTriggers = doc.querySelectorAll('[data-cert-open]');
   var certDialog = doc.getElementById('cert-lightbox');
-  if (certTrigger && certDialog && typeof certDialog.showModal === 'function') {
-    certTrigger.addEventListener('click', function (event) {
-      event.preventDefault();
-      certDialog.showModal();
+  if (certTriggers.length && certDialog && typeof certDialog.showModal === 'function') {
+    var certDialogImg = certDialog.querySelector('img');
+    Array.prototype.forEach.call(certTriggers, function (trigger) {
+      trigger.addEventListener('click', function (event) {
+        event.preventDefault();
+        var triggerImg = trigger.querySelector('img');
+        if (certDialogImg && triggerImg) {
+          var href = trigger.getAttribute('href');
+          if (href) certDialogImg.src = href;
+          certDialogImg.width = triggerImg.getAttribute('width') || certDialogImg.width;
+          certDialogImg.height = triggerImg.getAttribute('height') || certDialogImg.height;
+          certDialogImg.alt = triggerImg.alt;
+          certDialog.setAttribute('aria-label', triggerImg.alt);
+        }
+        certDialog.showModal();
+      });
     });
     certDialog.addEventListener('click', function (event) {
       if (event.target === certDialog || event.target.closest('[data-cert-close]')) {
